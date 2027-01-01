@@ -1,12 +1,9 @@
 /* ==UserStyle==
-@name Proton Catppuccin
-@namespace github.com/catppuccin/userstyles/styles/proton
-@homepageURL https://github.com/catppuccin/userstyles/tree/main/styles/proton
-@version 2026.08.16
-@updateURL https://github.com/catppuccin/userstyles/raw/main/styles/proton/catppuccin.user.less
-@supportURL https://github.com/catppuccin/userstyles/issues?q=is%3Aopen+is%3Aissue+label%3Aproton
-@description Soothing pastel theme for Proton
-@author Catppuccin
+@name Proton Catppuccin + Docs GPT
+@namespace proton-catppuccin-docs
+@version 1.0.0
+@description Catppuccin per Proton, con supporto Docs e compatibilità A4 GPT.
+@author Catppuccin (original) / independent adaptation
 @license MIT
 
 @preprocessor less
@@ -15,11 +12,164 @@
 @var select accentColor "Accent" ["rosewater:Rosewater", "flamingo:Flamingo", "pink:Pink", "mauve:Mauve*", "red:Red", "maroon:Maroon", "peach:Peach", "yellow:Yellow", "green:Green", "teal:Teal", "blue:Blue", "sapphire:Sapphire", "sky:Sky", "lavender:Lavender", "subtext0:Gray"]
 ==/UserStyle== */
 
+/*
+ * Adattamento indipendente dello UserStyle Proton Catppuccin (2026.08.16).
+ * Originale: https://github.com/catppuccin/userstyles/tree/main/styles/proton
+ * Licenza MIT. Nessun aggiornamento automatico della versione locale.
+ * Il solo import remoto è la libreria LESS dell'originale.
+ */
+/*
+ * MIT License
+ *
+ * Copyright (c) 2021 Catppuccin
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
 @import "https://userstyles.catppuccin.com/lib/std/v1.less";
 
-@-moz-document regexp(
-    "https://(account|mail|drive|calendar|lumo).proton.me/.*$"
-  ) {
+/*
+ * Palette originale Proton Catppuccin, estratta in un mixin comune.
+ * Le variabili lightFlavor, darkFlavor e accentColor sono le stesse
+ * dello stile originale; Docs usa sempre la stessa palette di Drive.
+ */
+#proton-palette(@flavor) {
+  #lib.palette();
+
+  #lightenOrDarken(@color, @value) {
+    @result: if(
+      @flavor = latte,
+      lighten(@color, @value),
+      darken(@color, @value)
+    );
+  }
+
+  #darkenOrLighten(@color, @value) {
+    @result: if(
+      @flavor = latte,
+      darken(@color, @value),
+      lighten(@color, @value)
+    );
+  }
+
+  --primary-minor-2: #lightenOrDarken(@accent, 60%)[];
+  --primary-minor-1: #lightenOrDarken(@accent, 50%)[];
+  --primary: @accent;
+  --primary-major-1: #darkenOrLighten(@accent, 4%)[];
+  --primary-major-2: #darkenOrLighten(@accent, 8%)[];
+  --primary-major-3: #darkenOrLighten(@accent, 12%)[];
+  --primary-contrast: @mantle;
+  --signal-danger-minor-2: #lightenOrDarken(@maroon, 40%)[];
+  --signal-danger-minor-1: #lightenOrDarken(@maroon, 30%)[];
+  --signal-danger: @maroon;
+  --signal-danger-major-1: #darkenOrLighten(@maroon, 4%)[];
+  --signal-danger-major-2: #darkenOrLighten(@maroon, 8%)[];
+  --signal-danger-major-3: #darkenOrLighten(@maroon, 12%)[];
+  --signal-danger-contrast: @mantle;
+  --signal-warning-minor-2: #lightenOrDarken(@peach, 40%)[];
+  --signal-warning-minor-1: #lightenOrDarken(@peach, 30%)[];
+  --signal-warning: @peach;
+  --signal-warning-major-1: #darkenOrLighten(@peach, 4%)[];
+  --signal-warning-major-2: #darkenOrLighten(@peach, 8%)[];
+  --signal-warning-major-3: #darkenOrLighten(@peach, 12%)[];
+  --signal-warning-contrast: @mantle;
+  --signal-success-minor-2: #lightenOrDarken(@green, 40%)[];
+  --signal-success-minor-1: #lightenOrDarken(@green, 30%)[];
+  --signal-success: @green;
+  --signal-success-major-1: #darkenOrLighten(@green, 4%)[];
+  --signal-success-major-2: #darkenOrLighten(@green, 8%)[];
+  --signal-success-major-3: #darkenOrLighten(@green, 12%)[];
+  --signal-success-contrast: @mantle;
+  --signal-info-minor-2: #lightenOrDarken(@blue, 40%)[];
+  --signal-info-minor-1: #lightenOrDarken(@blue, 30%)[];
+  --signal-info: @blue;
+  --signal-info-major-1: #darkenOrLighten(@blue, 4%)[];
+  --signal-info-major-2: #darkenOrLighten(@blue, 8%)[];
+  --signal-info-major-3: #darkenOrLighten(@blue, 12%)[];
+  --signal-info-contrast: @mantle;
+  --interaction-norm-minor-2: #lightenOrDarken(@accent, 40%)[];
+  --interaction-norm-minor-1: #lightenOrDarken(@accent, 30%)[];
+  --interaction-norm: @accent;
+  --interaction-norm-major-1: #darkenOrLighten(@accent, 4%)[];
+  --interaction-norm-major-2: #darkenOrLighten(@accent, 8%)[];
+  --interaction-norm-major-3: #darkenOrLighten(@accent, 12%)[];
+  --interaction-norm-contrast: @mantle;
+  --interaction-weak-minor-2: #lightenOrDarken(@surface0, 20%)[];
+  --interaction-weak-minor-1: #lightenOrDarken(@surface0, 10%)[];
+  --interaction-weak: @surface0;
+  --interaction-weak-major-1: #darkenOrLighten(@surface0, 4%)[];
+  --interaction-weak-major-2: #darkenOrLighten(@surface0, 8%)[];
+  --interaction-weak-major-3: #darkenOrLighten(@surface0, 12%)[];
+  --interaction-weak-contrast: @text;
+  --text-norm: @text;
+  --text-weak: @subtext0;
+  --text-hint: @subtext1;
+  --text-disabled: @overlay1;
+  --text-invert: @crust;
+  --text-markdown: @text;
+  --field-norm: @overlay2;
+  --field-hover: @overlay1;
+  --field-disabled: @overlay0;
+  --field-focus: @accent;
+  --field-highlight: fade(@accent, 70%);
+  --focus-outline: @accent;
+  --focus-ring: fade(@accent, 40%);
+  --link-norm: @blue;
+  --link-hover: @lavender;
+  --link-active: @sky;
+  --markdown-pre-background: @mantle;
+  --border-norm: @overlay0;
+  --border-weak: @surface1;
+  --background-norm: @base;
+  --background-weak: @mantle;
+  --background-strong: @crust;
+  --background-invert: @text;
+  --interaction-default: transparent;
+  --interaction-default-hover: fade(@overlay1, 20%);
+  --interaction-default-active: fade(@overlay1, 40%);
+  --shadow-primary-color: red(@accent) green(@accent) blue(@accent);
+  --shadow-norm-opacity: 0.5;
+  --shadow-raised-opacity: 1;
+  --shadow-lifted-opacity: 0.75;
+  --backdrop-norm: fade(@crust, 50%);
+  --optional-scrollbar-thumb-color: @surface0;
+  --optional-scrollbar-thumb-hover-color: @surface2;
+  --optional-link-norm: var(--interaction-norm-major-1);
+  --optional-link-hover: var(--interaction-norm-major-2);
+  --optional-link-active: var(--interaction-norm-major-3);
+  --optional-background-elevated: @surface0;
+  --optional-background-lowered: var(--background-norm);
+  --optional-email-item-unread-background-color: var(--background-weak);
+  --optional-email-item-read-background-color: var(--background-norm);
+  --optional-email-item-read-text-color: var(--text-weak);
+  --optional-mini-calendar-today-color: @text;
+  --optional-logo-text-proton-color: @text;
+  --optional-logo-text-product-color: @text;
+  --favorite-icon-color: @peach;
+}
+
+
+@-moz-document
+  url-prefix("https://account.proton.me/"),
+  url-prefix("https://mail.proton.me/"),
+  url-prefix("https://drive.proton.me/"),
+  url-prefix("https://calendar.proton.me/"),
+  url-prefix("https://lumo.proton.me/") {
   :root {
     @media (prefers-color-scheme: light) {
       #catppuccin(@lightFlavor);
@@ -97,116 +247,7 @@
     &,
     .ui-prominent,
     .ui-standard {
-      #lightenOrDarken(@color, @value) {
-        @result: if(
-          @flavor = latte,
-          lighten(@color, @value),
-          darken(@color, @value)
-        );
-      }
-
-      #darkenOrLighten(@color, @value) {
-        @result: if(
-          @flavor = latte,
-          darken(@color, @value),
-          lighten(@color, @value)
-        );
-      }
-
-      --primary-minor-2: #lightenOrDarken(@accent, 60%)[];
-      --primary-minor-1: #lightenOrDarken(@accent, 50%)[];
-      --primary: @accent;
-      --primary-major-1: #darkenOrLighten(@accent, 4%)[];
-      --primary-major-2: #darkenOrLighten(@accent, 8%)[];
-      --primary-major-3: #darkenOrLighten(@accent, 12%)[];
-      --primary-contrast: @mantle;
-      --signal-danger-minor-2: #lightenOrDarken(@maroon, 40%)[];
-      --signal-danger-minor-1: #lightenOrDarken(@maroon, 30%)[];
-      --signal-danger: @maroon;
-      --signal-danger-major-1: #darkenOrLighten(@maroon, 4%)[];
-      --signal-danger-major-2: #darkenOrLighten(@maroon, 8%)[];
-      --signal-danger-major-3: #darkenOrLighten(@maroon, 12%)[];
-      --signal-danger-contrast: @mantle;
-      --signal-warning-minor-2: #lightenOrDarken(@peach, 40%)[];
-      --signal-warning-minor-1: #lightenOrDarken(@peach, 30%)[];
-      --signal-warning: @peach;
-      --signal-warning-major-1: #darkenOrLighten(@peach, 4%)[];
-      --signal-warning-major-2: #darkenOrLighten(@peach, 8%)[];
-      --signal-warning-major-3: #darkenOrLighten(@peach, 12%)[];
-      --signal-warning-contrast: @mantle;
-      --signal-success-minor-2: #lightenOrDarken(@green, 40%)[];
-      --signal-success-minor-1: #lightenOrDarken(@green, 30%)[];
-      --signal-success: @green;
-      --signal-success-major-1: #darkenOrLighten(@green, 4%)[];
-      --signal-success-major-2: #darkenOrLighten(@green, 8%)[];
-      --signal-success-major-3: #darkenOrLighten(@green, 12%)[];
-      --signal-success-contrast: @mantle;
-      --signal-info-minor-2: #lightenOrDarken(@blue, 40%)[];
-      --signal-info-minor-1: #lightenOrDarken(@blue, 30%)[];
-      --signal-info: @blue;
-      --signal-info-major-1: #darkenOrLighten(@blue, 4%)[];
-      --signal-info-major-2: #darkenOrLighten(@blue, 8%)[];
-      --signal-info-major-3: #darkenOrLighten(@blue, 12%)[];
-      --signal-info-contrast: @mantle;
-      --interaction-norm-minor-2: #lightenOrDarken(@accent, 40%)[];
-      --interaction-norm-minor-1: #lightenOrDarken(@accent, 30%)[];
-      --interaction-norm: @accent;
-      --interaction-norm-major-1: #darkenOrLighten(@accent, 4%)[];
-      --interaction-norm-major-2: #darkenOrLighten(@accent, 8%)[];
-      --interaction-norm-major-3: #darkenOrLighten(@accent, 12%)[];
-      --interaction-norm-contrast: @mantle;
-      --interaction-weak-minor-2: #lightenOrDarken(@surface0, 20%)[];
-      --interaction-weak-minor-1: #lightenOrDarken(@surface0, 10%)[];
-      --interaction-weak: @surface0;
-      --interaction-weak-major-1: #darkenOrLighten(@surface0, 4%)[];
-      --interaction-weak-major-2: #darkenOrLighten(@surface0, 8%)[];
-      --interaction-weak-major-3: #darkenOrLighten(@surface0, 12%)[];
-      --interaction-weak-contrast: @text;
-      --text-norm: @text;
-      --text-weak: @subtext0;
-      --text-hint: @subtext1;
-      --text-disabled: @overlay1;
-      --text-invert: @crust;
-      --text-markdown: @text;
-      --field-norm: @overlay2;
-      --field-hover: @overlay1;
-      --field-disabled: @overlay0;
-      --field-focus: @accent;
-      --field-highlight: fade(@accent, 70%);
-      --focus-outline: @accent;
-      --focus-ring: fade(@accent, 40%);
-      --link-norm: @blue;
-      --link-hover: @lavender;
-      --link-active: @sky;
-      --markdown-pre-background: @mantle;
-      --border-norm: @overlay0;
-      --border-weak: @surface1;
-      --background-norm: @base;
-      --background-weak: @mantle;
-      --background-strong: @crust;
-      --background-invert: @text;
-      --interaction-default: transparent;
-      --interaction-default-hover: fade(@overlay1, 20%);
-      --interaction-default-active: fade(@overlay1, 40%);
-      --shadow-primary-color: red(@accent) green(@accent) blue(@accent);
-      --shadow-norm-opacity: 0.5;
-      --shadow-raised-opacity: 1;
-      --shadow-lifted-opacity: 0.75;
-      --backdrop-norm: fade(@crust, 50%);
-      --optional-scrollbar-thumb-color: @surface0;
-      --optional-scrollbar-thumb-hover-color: @surface2;
-      --optional-link-norm: var(--interaction-norm-major-1);
-      --optional-link-hover: var(--interaction-norm-major-2);
-      --optional-link-active: var(--interaction-norm-major-3);
-      --optional-background-elevated: @surface0;
-      --optional-background-lowered: var(--background-norm);
-      --optional-email-item-unread-background-color: var(--background-weak);
-      --optional-email-item-read-background-color: var(--background-norm);
-      --optional-email-item-read-text-color: var(--text-weak);
-      --optional-mini-calendar-today-color: @text;
-      --optional-logo-text-proton-color: @text;
-      --optional-logo-text-product-color: @text;
-      --favorite-icon-color: @peach;
+      #proton-palette(@flavor);
     }
 
     .ui-prominent {
@@ -311,6 +352,98 @@
       span.token[style*="color: rgb(228, 86, 73);"] {
         color: @red !important;
       }
+    }
+  }
+}
+
+/* Proton Docs: homepage e iframe dell'editor.
+ * Solo a schermo. Non modifica misure, impaginazione o scorrimento.
+ */
+@-moz-document
+  url-prefix("https://docs.proton.me/"),
+  url-prefix("https://docs-editor.proton.me/") {
+  @media screen {
+    /*
+     * I temi Proton possono ridefinire le variabili nei propri contenitori.
+     * Applichiamo la palette nei punti di ingresso del tema, non su ogni
+     * discendente. Anche menu e dialoghi inseriti nel body la ereditano.
+     */
+    :root,
+    :root body,
+    :root .ui-standard,
+    :root .ui-prominent,
+    :root .proton-docs-homepage,
+    :root .docs-editor-root,
+    :root .docs-layout-container,
+    :root .DocumentEditor,
+    :root [data-lexical-editor="true"] {
+      @media (prefers-color-scheme: light) {
+        #proton-palette(@lightFlavor) !important;
+      }
+      @media (prefers-color-scheme: dark) {
+        #proton-palette(@darkFlavor) !important;
+      }
+      --docs-blue-color: var(--primary) !important;
+    }
+
+    /* Le aree di navigazione mantengono il contrasto di Drive. */
+    :root .ui-prominent {
+      @media (prefers-color-scheme: light) {
+        #docs-prominent(@lightFlavor);
+      }
+      @media (prefers-color-scheme: dark) {
+        #docs-prominent(@darkFlavor);
+      }
+    }
+
+    #docs-prominent(@flavor) {
+      #lib.palette();
+      --background-norm: @mantle !important;
+      --background-weak: @base !important;
+      --background-strong: @crust !important;
+    }
+
+    :root,
+    :root body,
+    :root .proton-docs-homepage,
+    :root .docs-editor-root,
+    :root .docs-layout-container,
+    :root .DocumentEditor {
+      background-color: var(--background-norm) !important;
+      color: var(--text-norm) !important;
+    }
+
+    /*
+     * L'iframe segue la stessa preferenza chiaro/scuro della pagina Docs,
+     * anche se Proton ne imposta autonomamente il color-scheme.
+     */
+    :root iframe[src^="https://docs-editor.proton.me/"] {
+      @media (prefers-color-scheme: light) {
+        color-scheme: light !important;
+      }
+      @media (prefers-color-scheme: dark) {
+        color-scheme: dark !important;
+      }
+    }
+
+    /* Proton Docs homepage: colonna laterale e pulsante Nuovo. */
+    :root .proton-docs-homepage [class~="w-[15.625rem]"] {
+      background-color: var(--background-weak) !important;
+    }
+
+    :root .proton-docs-homepage button[class*="--docs-blue-color"] {
+      color: var(--primary-contrast) !important;
+    }
+
+    /*
+     * Foglio Lexical: soltanto il colore di fondo e il testo predefinito.
+     * NON usare "background" o "background-image" qui: distruggerebbero
+     * il gradiente ripetuto gestito dal userscript A4 GPT.
+     * I colori espliciti del testo nei paragrafi non vengono sovrascritti.
+     */
+    :root body [data-lexical-editor="true"] {
+      background-color: var(--interaction-weak) !important;
+      color: var(--text-norm) !important;
     }
   }
 }
